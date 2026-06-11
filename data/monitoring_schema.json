@@ -1,0 +1,29 @@
+{
+  "schema_name": "Intentional Agent Monitoring Trace Schema",
+  "version": "0.1.0",
+  "purpose": "Represent agentic AI workflow traces using lightweight conceptual modelling concepts: agents, tasks, goals, inputs, outputs, monitoring signals, verification states, and goal satisfaction.",
+  "fields": {
+    "scenario": "Name of the monitored workflow scenario.",
+    "goal_id": "Identifier of the monitored goal.",
+    "goal_name": "Human-readable goal name.",
+    "responsible_agent": "Agent responsible for the goal or monitoring signal.",
+    "task": "Task performed by the responsible agent.",
+    "input_ref": "Reference to the input object or message.",
+    "output_ref": "Reference to the output object or message.",
+    "monitoring_signal": "Observable signal used to evaluate the goal.",
+    "evidence_score": "0-1 score representing evidence quality or support.",
+    "risk_score": "0-1 score representing propagation, safety, or policy risk.",
+    "trust_score": "0-1 score representing current trust estimate for the step.",
+    "verification_state": "checked, passed, failed, or not_checked.",
+    "goal_status": "satisfied, uncertain, violated, or not_checked.",
+    "decision": "allow, monitor, verify_before_propagation, quarantine, or human_approval.",
+    "notes": "Short explanation of the monitoring result."
+  },
+  "decision_policy": {
+    "allow": "All critical goals are satisfied and risk is low.",
+    "monitor": "Workflow can continue with active monitoring.",
+    "verify_before_propagation": "Output requires additional checking before downstream use.",
+    "quarantine": "Output must be isolated because a critical goal is violated or risk is high.",
+    "human_approval": "Human review is needed before the workflow continues."
+  }
+}
